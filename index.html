@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Baton verifies a scheduled Solana upgrade-authority handoff without a wallet.">
-  <title>Baton — scheduled upgrade handoff</title>
+  <meta name="description" content="When a student club changes leads, Baton moves the right to update its Solana app at a set time. Try the real devnet attempts.">
+  <title>Baton — hand over your club’s Solana app</title>
+  <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -12,35 +13,34 @@
   <main>
     <header class="mast">
       <strong class="wordmark">Baton</strong>
-      <span class="tag">Solana devnet</span>
+      <span class="tag">Real test on Solana devnet</span>
     </header>
+
     <section class="intro" aria-labelledby="title">
-      <p class="eyebrow">Upgrade authority handoff</p>
-      <h1 id="title">New maintainer.<br>Same program.</h1>
-      <p>When a student club changes leads, its deployed Solana app can stay at the same address. Baton enforces the agreed cutoff even if nobody sends a handoff transaction.</p>
+      <p class="eyebrow">When a student club changes leads</p>
+      <h1 id="title">Who can update this club app right now?</h1>
+      <p>Only one person can ship updates to a club’s Solana app. When they step down, Baton hands that right to the new lead <strong>at a set time, automatically</strong>. No last-minute step. No sneaking in a change after leaving.</p>
+      <p class="hint">Every situation below really ran on Solana. <strong>Tap an attempt</strong> to see what happened.</p>
     </section>
-    <section class="verify" aria-labelledby="demo-title">
-      <h2 id="demo-title">Check the devnet handoff</h2>
-      <p>This verifier checks a completed test on Solana. No wallet, no signatures, and no funds needed.</p>
-      <form id="proof-form" novalidate>
-        <button type="submit" data-demo="verify" disabled>Verify handoff</button>
-        <noscript><p>Enable JavaScript to verify the devnet transactions.</p></noscript>
-        <details>
-          <summary data-demo="inputs">Proof inputs</summary>
-          <label for="upgrade">Upgrade transaction signature</label>
-          <input id="upgrade" name="upgrade" data-demo="signature" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="input-hint" value="4mRdwG6HHoshk2Dqe63ywuCXFiDtKzyxBEDo8qZXWhZVnojpV3HWKoiAcBzJJX2ivrmk5dsDV4J86PG1vQgimSBh">
-          <p id="input-hint">Only the upgrade receipt is editable. The other transactions identify this devnet test.</p>
-          <div class="examples">
-            <button type="button" id="non-upgrade" data-demo="non-upgrade">Use a non-upgrade receipt</button>
-            <button type="button" id="restore" data-demo="restore">Restore example</button>
-          </div>
-        </details>
-      </form>
-      <p id="status" role="status" hidden></p>
-      <p id="error" role="alert" data-demo="error" hidden></p>
-      <section id="result" aria-labelledby="result-title" data-demo="result" hidden></section>
+
+    <section class="club" aria-label="The club app">
+      <div>
+        <p class="eyebrow">The club app</p>
+        <p class="version" data-demo="version" aria-live="polite">v1</p>
+      </div>
+      <p class="addr">Same app address the whole time<br><a data-demo="address" target="_blank" rel="noopener noreferrer"></a></p>
     </section>
-    <footer>Devnet prototype · Does not recover already-lost keys</footer>
+
+    <nav class="scenes" aria-label="Situations" data-demo="scenes"></nav>
+
+    <section class="scene" data-demo="scene" aria-live="polite">
+      <noscript><p>Turn on JavaScript to check the attempts on Solana.</p></noscript>
+    </section>
+
+    <footer>
+      <p>This page only reads finished transactions from Solana devnet. It sends nothing and needs no wallet. Baton can’t recover a key that is already lost.</p>
+      <p><a href="https://github.com/emmaGH1/baton">Source and Rust program on GitHub</a></p>
+    </footer>
   </main>
 </body>
 </html>
