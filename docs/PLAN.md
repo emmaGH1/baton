@@ -4,19 +4,20 @@
 
 ## North star
 
-- **Singularity:** when a student lead schedules an upgrade-authority handoff, the incoming maintainer can ship to the same deployed program after the agreed slot without the outgoing lead signing, and Solana enforces the cutoff at execution.
+- **Singularity:** when a student lead schedules an upgrade-authority handoff, the incoming maintainer can ship to the same deployed program after the agreed time without the outgoing lead signing, Solana enforces the cutoff at execution, and an unaccepted handoff never strands the program.
 - **Solana's job:** execute the Rust policy and the actual Loader v3 upgrade on devnet. The public app lets a judge verify the finalized handoff without making a new wallet or trusting a screenshot.
 - **Main prize:** Best App Overall on Solana. No stretch tracks.
-- **Not building:** DAO, multichain, lost-key recovery, production custody, general signing/deployment UI, or a claim of real student adoption. The public experience is a verifier for the completed devnet handoff; the setup and handoff are reproducible through the CLI harness.
+- **Not building:** DAO, multichain, lost-key recovery, production custody, general signing/deployment UI, or a claim of real student adoption. The public experience replays real, finalized devnet attempts and verifies each one live; the four cases are reproducible with `spike/baton.cjs`.
 
 ## The journey
 
 | id | step | done means (what a judge sees, on a phone, logged out) | sponsor |
 | --- | --- | --- | --- |
-| J1 | Open the Baton demo | The judge can open the proof inputs and see a Verify handoff button. No wallet connection, and no unverified success state. | |
-| J2 | Verify the finalized handoff | Clicking Verify handoff fetches the actual devnet transactions and authority state. It checks the before/after cutoff, controller and loader execution, signer roles, and the v1 and v2 returns from the same address. | sponsor |
-| J3 | Reject a look-alike transaction | Replacing the upgrade signature with the successful v1 read still reaches devnet, but shows a proof rejection and no verified state. | |
-| J4! | Fail closed if Solana is unreachable | Blocking RPC produces an explicit unverified error and never shows a green pass. | |
+| J1 | Open Baton cold | The first screen asks "Who can update this club app right now?", shows the club app's current version and four scenes to try. No wallet, no crypto terms needed, no answer shown before the judge picks an attempt. | |
+| J2 | Hand over at the set time | In scene 1 the judge tries each attempt. Each answer comes from a real finalized devnet transaction fetched live: new lead blocked before the handoff time, outgoing lead blocked after it, new lead ships v2. The club app visibly changes to v2 at the same address. | sponsor |
+| J3 | Pass it on, survive a no-show, exit to a multisig | Scenes 2–4, each from real devnet transactions: the new lead hands over again and v3 ships; a successor who never accepts is blocked and the current lead keeps control; the lead moves upgrade rights to a club multisig. | |
+| J4 | Catch a false claim | If Solana returns a transaction that does not match the attempt (swapped in the check), the app says it could not confirm it and shows no verdict. | |
+| J5! | Fail closed if Solana is unreachable | Blocking RPC produces an explicit "could not reach Solana" message and never shows a verdict. | |
 
 ## Winners-post lines
 

@@ -8,6 +8,7 @@ crate-type = ["cdylib", "lib"]
 
 [features]
 v2 = []
+v3 = []
 
 [dependencies]
 solana-program.workspace = true

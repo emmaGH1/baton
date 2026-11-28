@@ -1,6 +1,6 @@
 {
-  "fingerprint": "253b4b57605a35c5",
-  "at": "2026-11-28T17:01:51.505Z",
-  "commit": "1c97fd41a67a29a35240c68a0cfbc33e7ed2e65c",
-  "note": "Human approved Baton phone verifier and J1–J4! checks"
+  "fingerprint": "576a36ef61e061cc",
+  "at": "2026-11-28T20:31:25.274Z",
+  "commit": "98e0265d30fe6957307b10332338942400d6265b",
+  "note": "Human re-approved (yes yes): J4 interceptor passes rate-limited responses through"
 }

@@ -6,6 +6,6 @@ use solana_program::{
 entrypoint!(version);
 
 fn version(_: &Pubkey, _: &[AccountInfo], _: &[u8]) -> ProgramResult {
-    set_return_data(if cfg!(feature = "v2") { b"v2" } else { b"v1" });
+    set_return_data(if cfg!(feature = "v3") { b"v3" } else if cfg!(feature = "v2") { b"v2" } else { b"v1" });
     Ok(())
 }

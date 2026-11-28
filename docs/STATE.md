@@ -1,7 +1,7 @@
 # Baton · build state
 
-- **Current:** app deployed at [emmagh1.github.io/baton](https://emmagh1.github.io/baton/), from the public [GitHub repo](https://github.com/emmaGH1/baton). Approved J1–J4! passed at phone width on the public URL using finalized public devnet data. See [`evidence/public`](../evidence/public), [`spike/RESULTS.md`](../spike/RESULTS.md), and the [judge guide](../JUDGES.md).
-- **Next:** record the short demo video using the passing example and the non-upgrade receipt. Prepare the form with the public URLs.
+- **Current:** controller rewritten (lapse, pass-on, release to multisig) and all four situations passed on public devnet ([results](../spike/RESULTS.md)). Page rebuilt around "Who can update this club app right now?"; J1–J5! pass locally against live devnet. Pushed to GitHub after the human said yes.
+- **Next:** `LIVE_URL=https://emmagh1.github.io/baton/ npm run status` → 90s film.
+- **Friction:** public devnet rate limits (CLI deploy fails; paced uploader works). Page backs off exponentially on 429.
+- **Limits:** no production funds, no lost-key recovery, no real club adoption claim. Outgoing lead can still ship before the handoff time (by design).
 - **Later:** final submission. No entry has been submitted.
-- **Friction:** public devnet upload rate limits; worked around with paced writes on the same staging buffer. The web app will verify existing finalized transactions rather than upload at judge time.
-- **Limits:** no production funds, no lost-key recovery, no real student adoption claim. This is scheduled cutoff enforcement, not the first offline-founder handoff. Squads can execute a pre-approved change after a timelock.

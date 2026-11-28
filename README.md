@@ -1,28 +1,74 @@
 # Baton
 
-**New maintainer. Same Solana program.** Baton lets a student club schedule when an outgoing lead's upgrade rights end. The successor ships to the original program address, without the old lead signing again.
+**When a student club changes leads, Baton hands the right to update the club's Solana app to the new lead at a set time, automatically.** Nobody has to remember a last-minute step. The old lead can't slip in a change after leaving. If the successor never shows up, the club is never locked out of its own app.
 
-## [Try the devnet example](https://emmagh1.github.io/baton/)
+## [Try it: who can update this club app right now?](https://emmagh1.github.io/baton/)
 
-Choose **Verify handoff**. No wallet required. Baton fetches finalized Solana devnet transactions and checks the authority state. Open **Proof inputs → Use a non-upgrade receipt**, then verify again: the transaction is real, but Baton rejects it because it did not upgrade the program. **Restore example** resets the inputs.
+No wallet, no login. Open it on a phone and **tap an attempt**: "Outgoing lead tries to ship one more change", "New lead ships v2", and so on. Each answer (**Blocked** or **Shipped v2**) comes from a real transaction on Solana devnet, which the page fetches and checks live. Watch the club app's version change while its address stays the same.
 
-The handoff already ran on devnet; opening the verifier does not send a transaction. [See the successful upgrade](https://explorer.solana.com/tx/4mRdwG6HHoshk2Dqe63ywuCXFiDtKzyxBEDo8qZXWhZVnojpV3HWKoiAcBzJJX2ivrmk5dsDV4J86PG1vQgimSBh?cluster=devnet) or follow the [90-second judge walkthrough](JUDGES.md).
+Four situations, all run for real on devnet:
 
-## What is on-chain?
+1. **Hand over.** Before the handoff time, the new lead is blocked. After it, the outgoing lead is blocked and the new lead ships v2. No one sent anything at the handoff time.
+2. **Next year.** The new lead passes it on again, and v3 ships. Baton works every term, not just once.
+3. **No-show.** The chosen successor never accepts. The handoff lapses and the current lead keeps control, so the app is never stranded.
+4. **Multisig.** The lead moves the update rights out of Baton to the club's shared wallet. Leaving is always possible unless a handoff is already locked in.
 
-An [immutable Rust controller](https://explorer.solana.com/address/CgPPsDEb5Ri1rrLtaUqG1EMmPgjvfbyV5epADzxzd2KT?cluster=devnet) holds the fixture program's loader upgrade authority through a program-derived address. The successor accepts before the cutoff. Before that slot, the controller rejects the successor's upgrade; after it, the controller rejects the outgoing lead and can authorize the successor's loader upgrade. No separate transaction is needed to change roles at the cutoff.
+[Judges start here (90 seconds)](JUDGES.md)
 
-Solana already supports direct authority changes; a Squads team can pre-approve a rotation for later execution. Baton's narrower feature is that the slot itself ends the old lead's ability to upgrade, even if nobody executes a rotation at that moment. It requires registration and acceptance in advance and cannot recover a key that was already lost. This is a devnet prototype, not production custody software.
+## Why this matters
 
-- [Rust source](spike/programs/controller/src/lib.rs)
-- [Devnet results and reproduction commands](spike/RESULTS.md)
-- [Raw transaction evidence](spike/evidence/devnet-handoff.jsonl)
+A Solana program has one "upgrade authority": the key that can ship new code to it. Student clubs and hackathon teams turn over every term. The common failures are that the key leaves with the graduating lead, or that someone has to remember to transfer it on the right day. Baton puts the agreed handoff in the program itself. The rule is checked on every update attempt, so it takes effect on time even if everyone forgets.
 
-## Run it locally
+## How it works
+
+The club gives its app's upgrade authority to a [Baton Rust program](spike/programs/controller/src/lib.rs) (immutable on devnet: nobody, including us, can change its rules). Baton keeps one record per app: the current lead and an optional pending handoff (next lead + handoff time).
+
+| Instruction | Who | Rule |
+| --- | --- | --- |
+| Register | The app's current upgrade authority | Starts Baton for that app with them as lead |
+| Schedule | Lead | Names the next lead and a handoff time. Can't override a handoff that's already accepted |
+| Accept | Named next lead, before the handoff time | Locks the handoff in |
+| Upgrade | Whoever is lead *right now* | Baton signs the loader upgrade with its program-derived key |
+| Release | Lead, when no accepted handoff is pending | Moves the upgrade authority to any address, such as a multisig |
+
+"Lead right now" is computed on every call. If the handoff time has passed and it was accepted, the next lead is in charge. If it was never accepted, the current lead stays. No crank, no cron, no handoff transaction.
+
+**Compared with what exists.** Solana's native authority transfer takes effect when someone sends it. Squads can pre-approve a membership change and execute it after a timelock, but someone still has to execute it. Baton's narrower contribution is that the time itself ends the old lead's rights, and an unaccepted handoff fails safe. Squads is a good place to end up, and the multisig release exists for that.
+
+## Proof on devnet
+
+- Baton program (immutable): [`HpxBZmhnezzssmcbiBYJkdsJEeBXqHjdBcaqxrceUSiX`](https://explorer.solana.com/address/HpxBZmhnezzssmcbiBYJkdsJEeBXqHjdBcaqxrceUSiX?cluster=devnet)
+- Club app (the same address throughout): [`5ehrVLYcCzJtVxnpDmTXuZh5u9TkxN3UeqAhyr8ZvQmv`](https://explorer.solana.com/address/5ehrVLYcCzJtVxnpDmTXuZh5u9TkxN3UeqAhyr8ZvQmv?cluster=devnet)
+- Every attempt, with transaction IDs and logs: [devnet-baton.jsonl](spike/evidence/devnet-baton.jsonl) · [results](spike/RESULTS.md)
+
+## Run it
+
+<details><summary>Page and checks</summary>
 
 ```sh
 npm ci
-npm run dev
+npm run dev          # http://127.0.0.1:8023
+npx playwright install chromium
+npm run status       # phone-width journey checks against live devnet
+LIVE_URL=https://emmagh1.github.io/baton/ npm run status
 ```
+</details>
 
-Open <http://127.0.0.1:8023>. To run the phone checks, install Chromium with `npx playwright install chromium`, then run `npm run status`. Set `LIVE_URL=https://emmagh1.github.io/baton/` to test the public deployment.
+<details><summary>Re-run the four situations yourself (local validator or devnet)</summary>
+
+Requires the Agave CLI 3.1.11 and Node. `spike/baton.cjs` creates disposable keys, deploys the immutable controller and the test app, and runs all four situations.
+
+```sh
+cd spike && npm install --no-save @solana/web3.js@1.98.4
+export LM_BUILD=$(mktemp -d) LM_KEYS=$(mktemp -d)
+cargo build-sbf --manifest-path programs/controller/Cargo.toml --sbf-out-dir $LM_BUILD/controller
+for v in v1 v2 v3; do f=; [ $v != v1 ] && f="--features $v"
+  cargo build-sbf --manifest-path programs/fixture/Cargo.toml --sbf-out-dir $LM_BUILD/$v $f; done
+solana-keygen new --no-bip39-passphrase -o $LM_KEYS/payer.json   # fund it, or use as --mint
+LM_RPC=http://127.0.0.1:8899 LM_CUTOFF_SECONDS=75 node baton.cjs
+```
+</details>
+
+## Scope and limits
+
+This is a devnet prototype, not audited custody software. The handoff has to be set up in advance. Baton can't recover a key that's already lost. Before the handoff time, the outgoing lead can still ship. That is the agreed term, not a loophole. The test app is a tiny program that only reports its version. We have not claimed any real club uses this yet.
