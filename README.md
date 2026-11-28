@@ -2,16 +2,11 @@
 
 **New maintainer. Same Solana program.** Baton lets a student club schedule when an outgoing lead's upgrade rights end. The successor ships to the original program address, without the old lead signing again.
 
-## Try the devnet example
+## [Try the devnet example](https://emmagh1.github.io/baton/)
 
-```sh
-npm ci
-npm run dev
-```
+Choose **Verify handoff**. No wallet required. Baton fetches finalized Solana devnet transactions and checks the authority state. Open **Proof inputs → Use a non-upgrade receipt**, then verify again: the transaction is real, but Baton rejects it because it did not upgrade the program. **Restore example** resets the inputs.
 
-Open <http://127.0.0.1:8023> and choose **Verify handoff**. No wallet required. Baton fetches finalized Solana devnet transactions and checks the authority state. Open **Proof inputs → Use a non-upgrade receipt**, then verify again: the transaction is real, but Baton rejects it because it did not upgrade the program. **Restore example** resets the inputs.
-
-The handoff already ran on devnet; opening the verifier does not send a transaction. [See the successful upgrade](https://explorer.solana.com/tx/4mRdwG6HHoshk2Dqe63ywuCXFiDtKzyxBEDo8qZXWhZVnojpV3HWKoiAcBzJJX2ivrmk5dsDV4J86PG1vQgimSBh?cluster=devnet).
+The handoff already ran on devnet; opening the verifier does not send a transaction. [See the successful upgrade](https://explorer.solana.com/tx/4mRdwG6HHoshk2Dqe63ywuCXFiDtKzyxBEDo8qZXWhZVnojpV3HWKoiAcBzJJX2ivrmk5dsDV4J86PG1vQgimSBh?cluster=devnet) or follow the [90-second judge walkthrough](JUDGES.md).
 
 ## What is on-chain?
 
@@ -23,4 +18,11 @@ Solana already supports direct authority changes; a Squads team can pre-approve 
 - [Devnet results and reproduction commands](spike/RESULTS.md)
 - [Raw transaction evidence](spike/evidence/devnet-handoff.jsonl)
 
-To run the phone check against a running local instance, install Playwright Chromium with `npx playwright install chromium`, then run `npm run status`. Set `LIVE_URL` to test another deployment.
+## Run it locally
+
+```sh
+npm ci
+npm run dev
+```
+
+Open <http://127.0.0.1:8023>. To run the phone checks, install Chromium with `npx playwright install chromium`, then run `npm run status`. Set `LIVE_URL=https://emmagh1.github.io/baton/` to test the public deployment.

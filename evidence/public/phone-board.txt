@@ -1,0 +1,8 @@
+Clock 15% elapsed · 25% sponsor milestone already green
+J1 Open the Baton demo ✓ Baton and its editable proof open at phone width, without a wallet or pre-rendered success.
+J2 Verify the finalized handoff [sponsor] ✓ Verified final devnet upgrade at slot 527283126: v1 → v2 at one address.
+J3 Reject a look-alike transaction ✓ A valid devnet transaction that did not upgrade the program was rejected.
+J4! Fail closed if Solana is unreachable ✓ RPC was blocked; app reported Solana unreachable and showed no success.
+Full journey passed · checked 19:24 WAT · commit 500f22a
+✓ checks match what you approved (28/11/2026, 18:01 WAT · approvals: 1)
+Next: journey green. polish, proof and demo are now allowed.
