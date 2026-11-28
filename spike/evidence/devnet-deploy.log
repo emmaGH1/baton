@@ -1,0 +1,63 @@
+{"buffer":"BEJUBKmiSVNsBhTD1ttpu5L2kwu7KsdX7fDPgPRW8Y98","round":0,"missing":46}
+{"buffer":"BEJUBKmiSVNsBhTD1ttpu5L2kwu7KsdX7fDPgPRW8Y98","round":1,"missing":0}
+{"label":"controller deployed","signature":"41rZkk5WEsEuDaw8WWWArveJPGkUfmCjniyLT2FcvshzbJ9AbmKdVvVcjHky6KPfeGCBdDZW7dNkjQqhTKDgNyZo","err":null}
+{"label":"controller made immutable","signature":"3TebBExctAg6BgH6v1R96LzzsuqQujEGphYwgESq6V8jANbkJ6YEVCrZbocnF6zb8RW5NVsWTdJ2fnZyJkjUd7Ft","err":null}
+{"label":"create buffer","signature":"4bHoibGkeZvg438RXcUuy9NckcPydysm9w9oZjArMd3dksbjn1zgTqRjdN6DXptwsUimasdBz8HbABfqfrycpvWt","err":null}
+{"buffer":"2aieZn3fGsmfQMirn8bbjb8bBupbEJ1L8Rkb6tZ4k9SY","round":0,"missing":12}
+write 0: Transaction too large: 1296 > 1232
+write 980: Transaction too large: 1296 > 1232
+write 1960: Transaction too large: 1296 > 1232
+write 2940: Transaction too large: 1296 > 1232
+write 3920: Transaction too large: 1296 > 1232
+write 4900: Transaction too large: 1296 > 1232
+write 5880: Transaction too large: 1296 > 1232
+write 6860: Transaction too large: 1296 > 1232
+write 7840: Transaction too large: 1296 > 1232
+write 8820: Transaction too large: 1296 > 1232
+write 9800: Transaction too large: 1296 > 1232
+{"buffer":"2aieZn3fGsmfQMirn8bbjb8bBupbEJ1L8Rkb6tZ4k9SY","round":1,"missing":12}
+write 0: Transaction too large: 1296 > 1232
+write 980: Transaction too large: 1296 > 1232
+write 1960: Transaction too large: 1296 > 1232
+write 2940: Transaction too large: 1296 > 1232
+write 3920: Transaction too large: 1296 > 1232
+write 4900: Transaction too large: 1296 > 1232
+write 5880: Transaction too large: 1296 > 1232
+write 6860: Transaction too large: 1296 > 1232
+write 7840: Transaction too large: 1296 > 1232
+write 8820: Transaction too large: 1296 > 1232
+write 9800: Transaction too large: 1296 > 1232
+{"buffer":"2aieZn3fGsmfQMirn8bbjb8bBupbEJ1L8Rkb6tZ4k9SY","round":2,"missing":11}
+write 0: Transaction too large: 1296 > 1232
+write 980: Transaction too large: 1296 > 1232
+write 1960: Transaction too large: 1296 > 1232
+write 2940: Transaction too large: 1296 > 1232
+write 3920: Transaction too large: 1296 > 1232
+write 4900: Transaction too large: 1296 > 1232
+write 5880: Transaction too large: 1296 > 1232
+write 6860: Transaction too large: 1296 > 1232
+write 7840: Transaction too large: 1296 > 1232
+write 8820: Transaction too large: 1296 > 1232
+write 9800: Transaction too large: 1296 > 1232
+{"buffer":"2aieZn3fGsmfQMirn8bbjb8bBupbEJ1L8Rkb6tZ4k9SY","round":3,"missing":11}
+write 0: Transaction too large: 1296 > 1232
+write 980: Transaction too large: 1296 > 1232
+write 1960: Transaction too large: 1296 > 1232
+write 2940: Transaction too large: 1296 > 1232
+write 3920: Transaction too large: 1296 > 1232
+write 4900: Transaction too large: 1296 > 1232
+write 5880: Transaction too large: 1296 > 1232
+write 6860: Transaction too large: 1296 > 1232
+write 7840: Transaction too large: 1296 > 1232
+write 8820: Transaction too large: 1296 > 1232
+write 9800: Transaction too large: 1296 > 1232
+Error: Buffer remains incomplete
+    at stage (/data/home/.t3/projects/solana-devpack-hackathon/spike/stage-devnet.cjs:60:69)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /data/home/.t3/projects/solana-devpack-hackathon/spike/stage-devnet.cjs:84:5
+{"buffer":"2aieZn3fGsmfQMirn8bbjb8bBupbEJ1L8Rkb6tZ4k9SY","round":0,"missing":12}
+{"buffer":"2aieZn3fGsmfQMirn8bbjb8bBupbEJ1L8Rkb6tZ4k9SY","round":1,"missing":0}
+{"label":"v1 deployed","signature":"2wwfE9JgMjrk7c4ok4bJvADwHiB5u1vLeoNbL9knyMPzMoDMoqtAJMyRw9zYTVDunG9kwJFuHKk4ZpJbubQA2xCz","err":null}
+{"label":"create buffer","signature":"2cnuKfVANKqKx9N5vcru8bArY6oN8UnUc5jyVsxrwaoy9PZGUnEJ3tcZ3mbHg43x1sE1tUGsvRK6e5yEegrmdj9H","err":null}
+{"buffer":"CQzw8vSk5Psco9rZJfUMLwZV7Rud4fnRi2iwifYMCCmv","round":0,"missing":13}
+{"buffer":"CQzw8vSk5Psco9rZJfUMLwZV7Rud4fnRi2iwifYMCCmv","round":1,"missing":0}

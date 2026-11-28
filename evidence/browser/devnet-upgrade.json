@@ -1,0 +1,7 @@
+{
+  "upgrade": "4mRdwG6HHoshk2Dqe63ywuCXFiDtKzyxBEDo8qZXWhZVnojpV3HWKoiAcBzJJX2ivrmk5dsDV4J86PG1vQgimSBh",
+  "program": "26GpQKqPXJJmZVzjiL8d572xkZsKKHUdode31qujaKrE",
+  "cutoff": 527282920,
+  "slot": 527283126,
+  "observed": "VERIFIED ON SOLANA DEVNET\n\nv1 → v2\n26GpQKqPXJJmZVzjiL8d572xkZsKKHUdode31qujaKrE\n\nCutoff slot 527,282,920\n\nv1 observed at the program address\nSlot 527,282,764 ↗\nSuccessor rejected before cutoff\nSlot 527,282,778 ↗\nOutgoing lead rejected after cutoff\nSlot 527,283,117 ↗\nSuccessor shipped v2. Outgoing lead did not sign.\nSlot 527,283,126 ↗\nv2 observed at the same program address\nSlot 527,283,134 ↗"
+}

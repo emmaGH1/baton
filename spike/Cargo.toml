@@ -1,0 +1,11 @@
+[workspace]
+members = ["programs/controller", "programs/fixture"]
+resolver = "2"
+
+[workspace.dependencies]
+solana-program = { version = "=3.0.0", default-features = false }
+solana-loader-v3-interface = { version = "=6.1.0", features = ["bincode"] }
+solana-system-interface = { version = "=2.0.0", features = ["bincode"] }
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic"))'] }
