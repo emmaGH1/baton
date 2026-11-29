@@ -13,7 +13,7 @@
 
 | id | step | done means (what a judge sees, on a phone, logged out) | sponsor |
 | --- | --- | --- | --- |
-| J1 | Open Baton cold | The first screen asks "Who can update this club app right now?", shows the club app's current version and four scenes to try. No wallet, no crypto terms needed, no answer shown before the judge picks an attempt. | |
+| J1 | Open Baton cold | The first screen says "New lead. Same app.", shows the club app's current version and four situations to try. No wallet, no crypto terms needed, no answer shown before the judge picks an attempt. | |
 | J2 | Hand over at the set time | In scene 1 the judge tries each attempt. Each answer comes from a real finalized devnet transaction fetched live: new lead blocked before the handoff time, outgoing lead blocked after it, new lead ships v2. The club app visibly changes to v2 at the same address. | sponsor |
 | J3 | Pass it on, survive a no-show, exit to a multisig | Scenes 2–4, each from real devnet transactions: the new lead hands over again and v3 ships; a successor who never accepts is blocked and the current lead keeps control; the lead moves upgrade rights to a club multisig. | |
 | J4 | Catch a false claim | If Solana returns a transaction that does not match the attempt (swapped in the check), the app says it could not confirm it and shows no verdict. | |

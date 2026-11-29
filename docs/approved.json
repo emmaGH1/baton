@@ -1,6 +1,6 @@
 {
-  "fingerprint": "576a36ef61e061cc",
-  "at": "2026-11-28T20:31:25.274Z",
-  "commit": "98e0265d30fe6957307b10332338942400d6265b",
-  "note": "Human re-approved (yes yes): J4 interceptor passes rate-limited responses through"
+  "fingerprint": "4ea32db438d0a714",
+  "at": "2026-11-29T00:19:06.605Z",
+  "commit": "6a2c299c7efc32948dca3f483eda1c89eb6abfc7",
+  "note": "Human said yes: J1 checks the new headline 'New lead. Same app.' after the Glow redesign"
 }

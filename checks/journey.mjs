@@ -54,13 +54,13 @@ async function tryIt(page, key, expect) {
 
 export default {
   J1: () => onPhone(async page => {
-    assert.match(await page.getByRole('heading', { level: 1 }).innerText({ timeout }), /who can update this club app right now/i);
+    assert.match(await page.getByRole('heading', { level: 1 }).innerText({ timeout }), /new lead\.\s*same app\./i);
     assert.equal(await version(page).innerText(), 'v1');
     assert.equal(await page.locator('[data-demo="scenes"] button').count(), 4);
     await attempt(page, 'new-early').waitFor({ timeout });
     assert.equal(await page.locator('[data-verdict]').count(), 0, 'No verdict before the judge picks an attempt');
     assert.equal(await page.getByText(/connect wallet/i).count(), 0);
-    return 'Question, club app at v1, four situations; no wallet and no pre-rendered answer.';
+    return 'Headline, club app at v1, four situations; no wallet and no pre-rendered answer.';
   }),
   J2: ctx => onPhone(async page => {
     await tryIt(page, 'new-early', 'blocked');

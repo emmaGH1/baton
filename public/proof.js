@@ -136,3 +136,10 @@ export async function verifyAttempt(scene, attempt) {
   }
   throw new Unconfirmed('Unknown attempt.');
 }
+
+/** Solana devnet's latest finalized slot (a live sign the page is talking to Solana). */
+export async function finalizedSlot() {
+  const s = await rpc('getSlot', [{ commitment: 'finalized' }]);
+  if (!Number.isSafeInteger(s)) throw new Unreachable('Bad slot');
+  return s;
+}

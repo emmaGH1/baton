@@ -1,46 +1,132 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="When a student club changes leads, Baton moves the right to update its Solana app at a set time. Try the real devnet attempts.">
-  <title>Baton — hand over your club’s Solana app</title>
-  <link rel="icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Baton hands your club’s Solana app to the next lead at the time you agree. Solana enforces it. Try the real devnet handoff.">
+<title>Baton · New lead. Same app.</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="art.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
 </head>
-<body>
-  <main>
-    <header class="mast">
-      <strong class="wordmark">Baton</strong>
-      <span class="tag">Real test on Solana devnet</span>
-    </header>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sol-g" x1="360" y1="-37" x2="141" y2="383" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14F195"/><stop offset="1" stop-color="#9945FF"/>
+    </linearGradient>
+    <symbol id="sol" viewBox="0 0 398 312">
+      <path fill="url(#sol-g)" d="M64.6 237.9c2.4-2.4 5.7-3.8 9.2-3.8h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1l62.7-62.7Z"/>
+      <path fill="url(#sol-g)" d="M64.6 3.8C67.1 1.4 70.4 0 73.8 0h317.4c5.8 0 8.7 7 4.6 11.1l-62.7 62.7c-2.4 2.4-5.7 3.8-9.2 3.8H6.5c-5.8 0-8.7-7-4.6-11.1L64.6 3.8Z"/>
+      <path fill="url(#sol-g)" d="M333.1 120.1c-2.4-2.4-5.7-3.8-9.2-3.8H6.5c-5.8 0-8.7 7-4.6 11.1l62.7 62.7c2.4 2.4 5.7 3.8 9.2 3.8h317.4c5.8 0 8.7-7 4.6-11.1l-62.7-62.7Z"/>
+    </symbol>
+    <symbol id="baton" viewBox="0 0 133 40">
+      <path fill="currentColor" d="m13.3 21.8 12.5-12.5a3.65 3.65 0 0 1 5.2 5.2L18.5 27a3.68 3.68 0 1 1-5.2-5.2Z"/>
+      <path stroke="currentColor" fill="none" stroke-width="3.35" stroke-linecap="round" stroke-linejoin="round" d="M2.7 23.3h3.8l6.8-6.8m13.7 7-6.8 6.8h-4.6"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M40 11h8.2c4 0 6.1 1.9 6.1 4.6 0 1.8-.9 3-2.3 3.7 1.9.6 3 2 3 4.2 0 3.4-2.5 5.5-6.6 5.5H40V11Zm4.2 3.5V18h3.5c1.6 0 2.4-.6 2.4-1.8 0-1.1-.8-1.7-2.4-1.7h-3.5Zm0 6.8v4.2h4c1.6 0 2.6-.7 2.6-2.1 0-1.4-.9-2.1-2.6-2.1h-4ZM63 11h4.5l7.4 18h-4.6L69 25.6h-7.6L60 29h-4.5L63 11Zm-.3 11h4.9l-2.4-6.2-2.5 6.2ZM74 11h15.4v3.8h-5.6V29h-4.2V14.8H74V11Zm25.4-.4c5.7 0 9.6 3.8 9.6 9.4s-3.9 9.4-9.6 9.4c-5.6 0-9.5-3.8-9.5-9.4s3.9-9.4 9.5-9.4Zm0 3.9c-3 0-5.1 2.2-5.1 5.5s2.1 5.5 5.1 5.5c3.2 0 5.2-2.2 5.2-5.5s-2-5.5-5.2-5.5ZM112 11h4l8.8 11.1V11h4.2v18h-4l-8.8-11.2V29H112V11Z"/>
+    </symbol>
+  </defs>
+</svg>
 
-    <section class="intro" aria-labelledby="title">
-      <p class="eyebrow">When a student club changes leads</p>
-      <h1 id="title">Who can update this club app right now?</h1>
-      <p>Only one person can ship updates to a club’s Solana app. When they step down, Baton hands that right to the new lead <strong>at a set time, automatically</strong>. No last-minute step. No sneaking in a change after leaving.</p>
-      <p class="hint">Every situation below really ran on Solana. <strong>Tap an attempt</strong> to see what happened.</p>
-    </section>
+<header class="site-nav">
+  <a class="wordmark" href="#top" aria-label="Baton home"><svg aria-hidden="true"><use href="#baton"/></svg></a>
+  <nav aria-label="Main">
+    <a class="desktop-nav" href="#demo">Demo</a><a href="#how">How it works</a><a href="#proof">Proof</a><a class="desktop-nav" href="https://github.com/emmaGH1/baton">GitHub</a>
+  </nav>
+</header>
 
-    <section class="club" aria-label="The club app">
-      <div>
-        <p class="eyebrow">The club app</p>
-        <p class="version" data-demo="version" aria-live="polite">v1</p>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="texture" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="hero-intro">
+        <p class="onsol"><svg aria-hidden="true"><use href="#sol"/></svg>Enforced by Solana</p>
+        <h1 id="hero-title">New lead. Same app.</h1>
+        <p class="sub">When your club changes leads, Baton hands its Solana app to the next one at the time you agree. Nobody has to remember.</p>
       </div>
-      <p class="addr">Same app address the whole time<br><a data-demo="address" target="_blank" rel="noopener noreferrer"></a></p>
-    </section>
+      <div class="hero-frame">
+        <img class="art" src="art.webp" width="1586" height="992" alt="Two glowing hands pass a relay baton mid-race.">
+      </div>
+      <a class="cta" href="#demo">Watch the handoff <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M2.5 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="hero-record">
+      <p class="hero-address"><span>Club app</span><a data-demo="hero-address" target="_blank" rel="noopener noreferrer">5ehrVLYcCzJtVxnpDmTXuZh5u9TkxN3UeqAhyr8ZvQmv</a></p>
+      <p class="chain"><svg aria-hidden="true"><use href="#sol"/></svg><span>Solana devnet</span><span class="slot" data-demo="slot" hidden></span></p>
+    </div>
+  </section>
 
-    <nav class="scenes" aria-label="Situations" data-demo="scenes"></nav>
+  <section class="problem" aria-labelledby="problem-title">
+    <div class="problem-inner wrap">
+      <div class="problem-copy">
+        <h2 id="problem-title"><span>Leads graduate.</span> <span>The app has to keep running.</span></h2>
+        <p>A Solana app has one key that can update it. Hand it over too late and the club can lose access. Too early and the new lead can ship before it’s their turn.</p>
+      </div>
+      <div class="problem-art">
+        <img src="dropped-baton.webp" width="1320" height="880" loading="lazy" decoding="async" alt="The glowing baton lies alone on a dark running track.">
+      </div>
+    </div>
+  </section>
 
-    <section class="scene" data-demo="scene" aria-live="polite">
-      <noscript><p>Turn on JavaScript to check the attempts on Solana.</p></noscript>
-    </section>
+  <section class="how wrap" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">Pass it at the right time.</h2>
+    <ol class="beats">
+      <li><span class="beat-marker technical" aria-hidden="true">01</span><h3>Agree</h3><p>The current lead names a successor and sets the handoff time.</p></li>
+      <li><span class="beat-marker technical" aria-hidden="true">02</span><h3>Accept</h3><p>The successor confirms before the clock reaches that time.</p></li>
+      <li><span class="beat-marker technical" aria-hidden="true">03</span><h3>Handoff</h3><p>At the agreed time, the new lead takes over by itself. Nobody sends anything.</p></li>
+    </ol>
+    <div class="safety"><span class="safety-mark" aria-hidden="true"></span><p><strong>If nobody accepts,</strong> the handoff lapses and the current lead can still ship.</p></div>
+    <div class="enforcer">
+      <svg class="enforcer-mark" aria-hidden="true"><use href="#sol"/></svg>
+      <h3>Solana enforces the handoff.</h3>
+      <p>Every update goes through a Rust program nobody can change. Solana’s clock decides whose turn it is.</p>
+    </div>
+  </section>
 
-    <footer>
-      <p>This page only reads finished transactions from Solana devnet. It sends nothing and needs no wallet. Baton can’t recover a key that is already lost.</p>
-      <p><a href="https://github.com/emmaGH1/baton">Source and Rust program on GitHub</a></p>
-    </footer>
-  </main>
+  <section class="demo wrap" id="demo" aria-labelledby="demo-title">
+    <div class="demo-intro">
+      <h2 id="demo-title">Try the handoff.</h2>
+      <p>Pick a situation and tap an attempt. Baton checks the real transaction on Solana devnet and shows what went through.</p>
+    </div>
+    <div class="console">
+      <section class="club" aria-label="The club app">
+        <h3>The club app</h3><a data-demo="address" target="_blank" rel="noopener noreferrer"></a>
+        <p class="version"><span class="technical">Version</span><strong data-demo="version" aria-live="polite">v1</strong></p>
+      </section>
+      <nav class="scene-nav" aria-label="Situations" data-demo="scenes"></nav>
+      <section class="scene" data-demo="scene">
+        <noscript><p>Turn on JavaScript to check the attempts on Solana.</p></noscript>
+      </section>
+    </div>
+  </section>
+
+  <section class="proof-section wrap" id="proof" aria-labelledby="proof-title">
+    <div>
+      <h2 id="proof-title">On the record.</h2>
+      <p>Your browser checks the signer, transaction outcome, handoff time and resulting version against finalized Solana transactions.</p>
+      <div class="version-history">
+        <p class="technical">Same address at every version</p>
+        <p class="version-sequence">v1 <span>→</span> v2 <span>→</span> v3 <span>→</span> v1</p>
+      </div>
+    </div>
+    <div class="receipt">
+      <div class="receipt-head">
+        <h3 class="technical"><svg aria-hidden="true"><use href="#sol"/></svg> Solana devnet</h3>
+        <div class="receipt-slot technical" data-proof-slot hidden><span>Finalized slot</span><strong></strong></div>
+      </div>
+      <dl class="proof-list">
+        <div><dt>Club app address</dt><dd><a data-explorer="target" target="_blank" rel="noopener noreferrer"></a></dd></div>
+        <div><dt>Baton program · immutable on devnet</dt><dd><a data-explorer="controller" target="_blank" rel="noopener noreferrer"></a></dd></div>
+      </dl>
+      <div class="receipt-links"><a href="https://github.com/emmaGH1/baton/blob/main/spike/programs/controller/src/lib.rs">Rust program ↗</a><a href="https://github.com/emmaGH1/baton/blob/main/spike/evidence/devnet-baton.jsonl">Transaction record ↗</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <a class="wordmark" href="#top" aria-label="Baton home"><svg aria-hidden="true"><use href="#baton"/></svg></a>
+  <p class="built"><svg aria-hidden="true"><use href="#sol"/></svg>Built on Solana for student clubs. No wallet needed to look.</p>
+  <a href="https://github.com/emmaGH1/baton">GitHub ↗</a>
+</footer>
 </body>
 </html>
