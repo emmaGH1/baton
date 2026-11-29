@@ -1,6 +1,6 @@
 # Check Baton in 90 seconds
 
-1. Open [Baton](https://solana-devpack-hackathon.vercel.app/) on a phone. No wallet or login.
+1. Open [Baton](https://baton-club.vercel.app/) on a phone. No wallet or login.
 2. Under **Try the handoff**, in **Hand over**, tap the three attempts in any order. The new lead is **Blocked** before the handoff time. The outgoing lead is **Blocked** after it. The new lead's attempt reads **Shipped v2**, and the club app at the top changes to v2 at the same address.
 3. Tap **No-show**. The successor who never accepted is blocked, and the current lead still ships. A missed handoff can't lock the club out.
 4. Every answer links its Solana transaction; open **See all proof** under it for the Solana Explorer links.

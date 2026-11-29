@@ -2,7 +2,7 @@
 
 **When a student club changes leads, Baton hands the right to update the club's Solana app to the new lead at a set time, automatically.** Nobody has to remember a last-minute step. The old lead can't slip in a change after leaving. If the successor never shows up, the club is never locked out of its own app.
 
-## [Try it: new lead, same app](https://solana-devpack-hackathon.vercel.app/)
+## [Try it: new lead, same app](https://baton-club.vercel.app/)
 
 No wallet, no login. Open it on a phone and **tap an attempt**: "Outgoing lead tries to ship one more change", "New lead ships v2", and so on. Each answer (**Blocked** or **Shipped v2**) comes from a real transaction on Solana devnet, which the page fetches and checks live. Watch the club app's version change while its address stays the same.
 
@@ -50,7 +50,7 @@ npm ci
 npm run dev          # http://127.0.0.1:8023
 npx playwright install chromium
 npm run status       # phone-width journey checks against live devnet
-LIVE_URL=https://solana-devpack-hackathon.vercel.app/ npm run status
+LIVE_URL=https://baton-club.vercel.app/ npm run status
 ```
 </details>
 
